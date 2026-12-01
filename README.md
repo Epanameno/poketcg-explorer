@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PokeTCG Explorer
 
-## Getting Started
+Aplicación web para explorar cartas de Pokémon Trading Card Game, consultar sus
+detalles y guardar favoritas en el navegador. Desarrollada con **Next.js 16+,
+App Router, React, TypeScript y Tailwind CSS**.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 20.9 o posterior
+- npm
+
+## Instalación y uso local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+En PowerShell, copia el archivo de ejemplo si quieres configurar el endpoint:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+Copy-Item .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Abre [http://localhost:3000](http://localhost:3000). La app consulta
+[TCGdex](https://tcgdex.dev/) desde sus Route Handlers; no requiere una clave
+para comenzar. La interfaz nunca se conecta directamente al proveedor.
 
-## Learn More
+## Rutas
 
-To learn more about Next.js, take a look at the following resources:
+| Ruta | Descripción |
+| --- | --- |
+| `/` | Inicio y selección de cartas |
+| `/cards` | Catálogo con búsqueda, filtros y paginación |
+| `/cards/[id]` | Detalles de una carta y sus ataques |
+| `/favorites` | Colección guardada en el almacenamiento local |
+| `/about` | Información del proyecto |
+| `/api/cards` | Route Handler de búsqueda de cartas |
+| `/api/cards/[id]` | Route Handler de detalles de una carta |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+El catálogo y los detalles usan componentes de servidor para la estructura y
+metadatos, y componentes de cliente para la búsqueda, carga interactiva y
+favoritos. Los errores y estados de carga tienen presentación propia.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Variables de entorno
 
-## Deploy on Vercel
+Copia `.env.example` a `.env.local` para usar los valores por defecto o
+personalizar el endpoint del servicio. No se necesita una clave de API para la
+configuración predeterminada.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Verificación
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Despliegue en Vercel
+
+1. Crea un repositorio público en GitHub y sube el contenido de esta carpeta.
+2. Importa el repositorio en [Vercel](https://vercel.com/new).
+3. Usa el preset de Next.js y deja que Vercel detecte el comando de compilación.
+4. Si personalizaste el endpoint, configura `POKEMON_TCG_API_URL` en los
+   ajustes del proyecto de Vercel.
+5. Despliega y agrega aquí la URL pública cuando esté disponible:
+   **Pendiente de despliegue.**
+
+Vercel puede desplegar directamente desde la raíz de este repositorio si el
+repositorio contiene solo el proyecto, o desde `poketcg-explorer` si contiene
+también otras tareas.
+
+## Proceso de Vibe Coding
+
+Consulta [VIBE_CODING.md](./VIBE_CODING.md) para ver los prompts, iteraciones,
+decisiones técnicas y validaciones del proyecto.
+
+## Créditos
+
+Los datos e imágenes de las cartas se obtienen de
+[TCGdex](https://tcgdex.dev/). Pokémon y las marcas relacionadas son propiedad
+de sus respectivos titulares. Proyecto educativo, sin afiliación oficial.
