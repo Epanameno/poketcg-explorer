@@ -49,6 +49,14 @@ no son transcripciones literales de una conversación exportada.
      verificación y pasos de publicación en Vercel.
    - Ejecuté typecheck, lint y build, registrando abajo los resultados
      comprobados.
+5. **Publicación**
+   - Un primer envío de archivos a Vercel se quedó incompleto. Empaqueté el
+     proyecto como ZIP y repetí la carga con Drop to Deploy.
+   - Vercel ya tenía reservado el nombre inicial; usé
+     `poketcg-explorer-kodigo` para crear el proyecto de producción sin
+     reemplazar otro proyecto.
+   - Creé el repositorio público de GitHub, subí los commits locales y
+     verifiqué la página de inicio y el catálogo en la URL publicada.
 
 ## Decisiones técnicas
 
@@ -88,9 +96,15 @@ no son transcripciones literales de una conversación exportada.
 - **Experiencia de uso:** skeletons para la carga, mensajes de error con
   reintento, estado vacío, controles accesibles y distribución adaptable a
   móvil y escritorio.
-- **Publicación:** la conexión con GitHub y Vercel requiere las cuentas y
-  autorización del estudiante; se documentaron los pasos, pero este entorno no
-  publica automáticamente el proyecto ni genera una URL pública.
+- **Publicación:** el flujo de carga directa de Vercel se atascó al enviar
+  archivos individualmente; empaquetar el contenido en ZIP resolvió la carga.
+  Vercel solicitó una verificación de identidad, completada directamente en su
+  interfaz. El proyecto quedó publicado en
+  [poketcg-explorer-kodigo.vercel.app](https://poketcg-explorer-kodigo.vercel.app).
+  El repositorio público es
+  [Epanameno/poketcg-explorer](https://github.com/Epanameno/poketcg-explorer).
+  El despliegue actual se hizo con Drop to Deploy y todavía no está conectado
+  al repositorio para despliegues automáticos.
 
 ## Validación
 
@@ -103,10 +117,12 @@ npm run lint      — correcto
 npm run build     — correcto (Next.js 16.4.6)
 ```
 
+Después de publicar, comprobé la carga de la página de inicio y del catálogo;
+el catálogo mostró cartas reales servidas por los Route Handlers.
+
 ## Siguientes pasos del estudiante
 
-1. Revisar la app en móvil y escritorio y probar búsqueda, paginación y
-   favoritos.
-3. Crear el repositorio público en GitHub y registrar los commits del proceso.
-4. Importar el repositorio en Vercel y reemplazar “Pendiente de despliegue” en
-   `README.md` por la URL real.
+1. Si se desean despliegues automáticos, conectar el proyecto de Vercel con el
+   repositorio público desde **Project Settings > Git**.
+2. Continuar iterando sobre la app y desplegar los cambios desde GitHub una vez
+   conectada la integración.
