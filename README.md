@@ -42,6 +42,12 @@ El catálogo y los detalles usan componentes de servidor para la estructura y
 metadatos, y componentes de cliente para la búsqueda, carga interactiva y
 favoritos. Los errores y estados de carga tienen presentación propia.
 
+## Aplicación publicada
+
+La aplicación está disponible en producción: [PokeTCG Explorer](https://poketcg-explorer-kodigo.vercel.app).
+El código fuente y su historial están en el repositorio público
+[Epanameno/poketcg-explorer](https://github.com/Epanameno/poketcg-explorer).
+
 ## Variables de entorno
 
 Copia `.env.example` a `.env.local` para usar los valores por defecto o
@@ -58,13 +64,9 @@ npm run build
 
 ## Despliegue en Vercel
 
-1. Crea un repositorio público en GitHub y sube el contenido de esta carpeta.
-2. Importa el repositorio en [Vercel](https://vercel.com/new).
-3. Usa el preset de Next.js y deja que Vercel detecte el comando de compilación.
-4. Si personalizaste el endpoint, configura `POKEMON_TCG_API_URL` en los
-   ajustes del proyecto de Vercel.
-5. Despliega y agrega aquí la URL pública cuando esté disponible:
-   **Pendiente de despliegue.**
+La versión actual se publicó mediante **Drop to Deploy**. Para conectar futuros
+despliegues automáticos, conecta el proyecto `poketcg-explorer-kodigo` con el
+repositorio público desde **Project Settings > Git** en Vercel.
 
 Vercel puede desplegar directamente desde la raíz de este repositorio si el
 repositorio contiene solo el proyecto, o desde `poketcg-explorer` si contiene
